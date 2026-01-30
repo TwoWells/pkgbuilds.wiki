@@ -180,3 +180,35 @@ Useful when:
 If packages exist but signatures are missing/invalid:
 
 Actions → "Build packages" → "Run workflow" → Check "Fix signatures only"
+
+## GitHub Actions Gotchas
+
+### Artifact Naming
+
+GitHub Actions artifact names cannot contain: `" : < > | * ? \r \n \ /`
+
+Since packages are in `pkgs/<name>/`, the matrix value contains a slash. Use `basename` to extract just the package name:
+
+```yaml
+- name: Get package name
+  id: pkg
+  run: echo "name=$(basename ${{ matrix.package }})" >> $GITHUB_OUTPUT
+
+- uses: actions/upload-artifact@v4
+  with:
+    name: pkg-${{ steps.pkg.outputs.name }}  # Not pkg-${{ matrix.package }}
+```
+
+### SSH in Containers
+
+The `archlinux:base-devel` container doesn't include `openssh`. Install it in setup:
+
+```bash
+pacman -S --noconfirm --needed openssh
+```
+
+For AUR publishing, use `GIT_SSH_COMMAND` to ensure git uses the correct SSH config:
+
+```bash
+export GIT_SSH_COMMAND="ssh -i ~/.ssh/aur -o StrictHostKeyChecking=no"
+```
