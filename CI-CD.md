@@ -212,3 +212,20 @@ For AUR publishing, use `GIT_SSH_COMMAND` to ensure git uses the correct SSH con
 ```bash
 export GIT_SSH_COMMAND="ssh -i ~/.ssh/aur -o StrictHostKeyChecking=no"
 ```
+
+### Package Filenames with Colons
+
+Packages with epochs have colons in filenames (e.g., `gemini-cli-1:0.26.0-1-any.pkg.tar.zst`).
+GitHub Actions cannot handle colons in artifact paths on some filesystems.
+
+`build.sh` renames these before upload:
+
+```bash
+# Rename artifact if it contains colons (GitHub Actions compatibility)
+for f in "$PKG"/*.pkg.tar.zst; do
+    if [[ "$f" == *:* ]]; then
+        new_name=$(echo "$f" | tr ':' '.')
+        mv "$f" "$new_name"
+    fi
+done
+```
