@@ -60,9 +60,13 @@ causing the checksums computed during the update to become stale by the
 time the build runs.
 
 When `lint.sh` detects a checksum mismatch:
-1. Re-downloads the source and recomputes checksums
-2. Retries verification
-3. If fixed, commits the repair with `[skip ci]` and pushes
+1. Runs `makepkg -g` to regenerate checksums from the files makepkg
+   already downloaded (ensures consistency with makepkg's download agent)
+2. Replaces the checksum array in the PKGBUILD
+3. If any PKGBUILDs were repaired, the prepare job commits and pushes
+   with `[skip ci]`, then records the new HEAD SHA
+4. Downstream jobs (build, publish) checkout that SHA so they get the
+   repaired PKGBUILDs
 
 This prevents stale checksums from blocking the entire pipeline.
 
@@ -124,6 +128,13 @@ Packages can have both markers.
 Packages with epochs produce filenames like
 `gemini-cli-1:0.26.0-1-any.pkg.tar.zst`. GitHub Actions can't handle
 colons in artifact paths, so `build.sh` renames them (replacing `:` with `.`).
+
+### Git in containers
+
+The `archlinux:base-devel` container doesn't include `git`. Without it,
+`actions/checkout@v4` falls back to downloading a tarball via the GitHub
+REST API, which produces no `.git` directory. Git must be installed
+**before** the checkout step in every job that needs git operations.
 
 ### SSH in containers
 
