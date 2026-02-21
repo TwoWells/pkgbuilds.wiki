@@ -40,8 +40,6 @@ exec /usr/lib/node_modules/package/bin/entry.js "$@"
 ## Version Checking
 
 ```bash
-check_example() {
-    local latest=$(npm view @scope/package version)
-    perform_update "example" "$latest"
-}
+# scripts/packages/example.sh
+check_npm "example" "@scope/package"
 ```

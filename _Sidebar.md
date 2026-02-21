@@ -12,4 +12,4 @@
 
 **Infrastructure**
 
-- [[CI-CD|CI/CD Workflow]]
+- [[CI-CD|CI/CD Pipeline]]

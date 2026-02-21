@@ -53,9 +53,6 @@ pkexec --disable-internal-agent /opt/pkgname/app.AppImage "$@"
 ## Version Checking
 
 ```bash
-check_example() {
-    local latest=$(curl -s "https://api.github.com/repos/org/repo/releases/latest" \
-        | jq -r '.tag_name | ltrimstr("v")')
-    perform_update "example" "$latest"
-}
+# scripts/packages/example.sh
+check_github_release "example" "org/repo"
 ```

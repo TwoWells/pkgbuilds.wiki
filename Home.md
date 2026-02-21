@@ -12,10 +12,10 @@ Documentation for the personal Arch Linux package repository.
 
 ## Infrastructure
 
-- [[CI-CD|CI/CD Workflow]] - Pipeline, dependency resolution, and deployment
+- [[CI-CD|CI/CD Pipeline]] - Build pipeline, auto-repair, atomic releases
 
 ## Quick Links
 
-- [Repository](https://github.com/Mark-Wells-Dev/pkgbuilds)
-- [Contributing](https://github.com/Mark-Wells-Dev/pkgbuilds/blob/main/CONTRIBUTING.md)
-- [Packages](https://github.com/Mark-Wells-Dev/pkgbuilds/releases/latest)
+- [Repository](https://github.com/MarkWells-Dev/pkgbuilds)
+- [Contributing](https://github.com/MarkWells-Dev/pkgbuilds/blob/main/CONTRIBUTING.md)
+- [Packages](https://github.com/MarkWells-Dev/pkgbuilds/releases/latest)

@@ -41,8 +41,6 @@ CI uses `yay` to resolve dependencies from both official repos and AUR. See [[CI
 ## Version Checking
 
 ```bash
-check_example() {
-    local latest=$(curl -s "https://pypi.org/pypi/package/json" | jq -r .info.version)
-    perform_update "example" "$latest"
-}
+# scripts/packages/example.sh
+check_pypi "example" "pypi-package-name"
 ```
